@@ -1,0 +1,4 @@
+schema
+  @sdl(files: ["W3.graphql"]) {
+  query: Query
+}

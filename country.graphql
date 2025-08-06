@@ -1,0 +1,33 @@
+type Query {
+  continentsByCode: JSON
+    @rest(
+      endpoint: "http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso",
+      method: POST,
+      postbody: """
+        <?xml version="1.0" encoding="utf-8"?>
+        <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+          <soap:Body>
+            <ListOfContinentsByCode xmlns="http://www.oorsprong.org/websamples.countryinfo"/>
+          </soap:Body>
+        </soap:Envelope>
+      """,
+      headers: [{ name: "Content-Type", value: "text/xml; charset=utf-8" }],
+      transforms: [{ pathpattern: [], editor: "xml2json" }]
+    )
+
+  continentsByName: JSON
+    @rest(
+      endpoint: "http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso",
+      method: POST,
+      postbody: """
+        <?xml version="1.0" encoding="utf-8"?>
+        <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+          <soap:Body>
+            <ListOfContinentsByName xmlns="http://www.oorsprong.org/websamples.countryinfo"/>
+          </soap:Body>
+        </soap:Envelope>
+      """,
+      headers: [{ name: "Content-Type", value: "text/xml; charset=utf-8" }],
+      transforms: [{ pathpattern: [], editor: "xml2json" }]
+    )
+}
